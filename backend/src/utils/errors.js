@@ -1,3 +1,5 @@
+import { logger } from './logger.js';
+
 // Custom error classes
 export class AppError extends Error {
     constructor(message, statusCode = 500, isOperational = true) {
@@ -37,8 +39,6 @@ export class WhatsAppAPIError extends AppError {
 
 // Global error handler middleware
 export const errorHandler = (err, req, res, next) => {
-    const { logger } = await import('./logger.js');
-
     err.statusCode = err.statusCode || 500;
     err.status = err.status || 'error';
 
